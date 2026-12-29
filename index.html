@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#070b11">
+  <title>IRON//EMBER — Last Human Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Iron Ember third-person shooter"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Iron Ember home"><span class="brand-mark">I</span><span>IRON<span class="brand-slash">//</span>EMBER</span></a>
+      <div class="chapter"><span class="live-dot"></span> CAMPAIGN <b>01</b><i>/</i> THE LAST CITY</div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="mission-card"><div class="eyebrow"><span class="tiny-diamond"></span> ACTIVE DIRECTIVE <span class="mission-number">01</span></div><h2>BREAK THE<br><em>IRON SIEGE</em></h2><p>Eliminate the machine forces.<br>Humanity is counting on you.</p><div class="objective"><span class="objective-icon">×</span><span>HOSTILES NEUTRALIZED</span><strong id="kill-count">00 <small>/ 12</small></strong></div></div>
+      <div class="wave-tag"><span>THREAT LEVEL</span><strong id="wave-number">01</strong><i>RISING</i></div>
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="combat-feed" id="combat-feed"><span class="feed-label">COMBAT LOG</span><div id="feed-lines"></div></div>
+      <div class="bottom-hud"><div class="vitals"><div class="vital-head"><span><b class="heart">♥</b> VITALS</span><strong id="health-value">100<span>%</span></strong></div><div class="meter"><i id="health-bar"></i></div><div class="hybrid-status"><span>HYBRID SYNC</span><div class="sync-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>STABLE</b></div></div><div class="weapon"><div class="weapon-copy"><span>PRIMARY WEAPON</span><b>V-77 <i>VANGUARD</i></b><small>PLASMA REPEATER <span>•</span> AUTO</small></div><div class="ammo"><strong id="ammo-value">30</strong><span>/ 180</span><small>AMMO</small></div></div></div>
+      <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span>·</span> <kbd>MOUSE</kbd> AIM <span>·</span> <kbd>CLICK</kbd> FIRE <span>·</span> <kbd>R</kbd> RELOAD</div>
+    </section>
+    <div class="mobile-controls" id="mobile-controls"><div class="stick" id="move-stick"><i></i></div><button id="mobile-fire">FIRE</button><button id="mobile-reload">↻</button></div>
+    <div class="overlay" id="start-screen">
+      <div class="overlay-grain"></div><div class="start-content"><div class="kicker"><span></span> A SINGLE PLAYER SURVIVAL SHOOTER</div><h1>THE WORLD<br>IS <em>HALF GONE.</em></h1><p class="hero-copy">Humanity's last defense is a weapon made from both sides.<br>Take the fight to the machines. Bring the world back.</p><div class="hero-divider"><span></span><b>01 — LAST HUMAN PROTOCOL</b><span></span></div><button class="primary-button" id="start-button"><span>DEPLOY TO BATTLE</span><b>↗</b></button><div class="start-note"><span>◈</span> 12 MACHINES. ONE HYBRID. NO BACKUP.</div></div>
+      <div class="hero-side"><div class="hero-coordinate">SECTOR 09 <span>///</span> NEW CARTHAGE</div><div class="hero-scroll">SCROLL TO DEPLOY <span>↓</span></div></div>
+      <div class="corner-stamp"><b>H</b><span>HUMAN<br>MADE</span><i>×</i><b class="stamp-robot">R</b><span>ROBOT<br>BUILT</span></div>
+    </div>
+    <div class="result-screen hidden" id="result-screen"><div class="result-kicker" id="result-kicker">MISSION COMPLETE</div><h2 id="result-title">HUMANITY<br><em>ENDURES.</em></h2><p id="result-copy">The iron siege is broken. For now.</p><div class="result-stats"><div><span>MACHINES DOWN</span><b id="result-kills">12</b></div><div><span>MISSION TIME</span><b id="result-time">00:00</b></div><div><span>HULL INTEGRITY</span><b id="result-health">100%</b></div></div><button class="primary-button" id="restart-button"><span>FIGHT AGAIN</span><b>↻</b></button></div>
+    <div class="pause-screen hidden" id="pause-screen"><span class="eyebrow">BATTLE PAUSED</span><h2>REGROUP,<br><em>HYBRID.</em></h2><p>Take a breath. The machines won't.</p><button class="primary-button" id="resume-button"><span>RETURN TO BATTLE</span><b>↗</b></button><small>PRESS ESC TO RESUME</small></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
