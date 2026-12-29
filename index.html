@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07141b" />
+  <title>BLACK TIDE // Naval Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="game-root"></div>
+  <div id="screen-vignette"></div>
+  <div id="scanlines"></div>
+
+  <section id="intro" class="overlay show">
+    <div class="intro-grid"></div>
+    <div class="intro-top"><span class="brand-mark">BT</span><span>UNITED STATES NAVAL SPECIAL WARFARE</span><span class="classified">OPERATION // 07-14</span></div>
+    <div class="intro-copy">
+      <div class="eyebrow"><i></i> LIVE OPERATION BRIEFING <b>•</b> NORTH ATLANTIC</div>
+      <h1>BLACK<br><em>TIDE</em></h1>
+      <p class="intro-sub">Silence the signal. Secure the intel.<br>Leave no foothold behind.</p>
+      <div class="mission-card"><span class="card-index">01</span><div><small>MISSION ONE</small><strong>THE BREAKWATER</strong><p>Infiltrate the occupied harbor. Recover three intel caches and eliminate hostile forces.</p></div><span class="card-arrow">↗</span></div>
+      <button id="deploy" class="deploy-btn"><span>DEPLOY TO AO</span><b>→</b></button>
+      <div class="intro-hint">WASD MOVE <span>•</span> MOUSE AIM <span>•</span> LMB FIRE <span>•</span> E INTERACT <span>•</span> ESC PAUSE</div>
+    </div>
+    <div class="intro-bottom"><span>CLASSIFIED // EYES ONLY</span><span>SEA STATE 04 <i class="signal-bars"><b></b><b></b><b></b><b></b></i></span><span>48° 22' N &nbsp; 12° 06' W</span></div>
+    <div class="intro-art"><div class="art-moon"></div><div class="art-horizon"></div><div class="art-ship"><i></i><b></b><em></em></div><div class="art-wave w1"></div><div class="art-wave w2"></div><div class="art-wave w3"></div><div class="art-label">NORTH ATLANTIC<br>00:43 LOCAL</div></div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <header class="hud-top">
+      <div class="hud-logo"><span>BT</span><div><b>BLACK TIDE</b><small>NAVAL SPECIAL WARFARE</small></div></div>
+      <div class="mission-status"><span class="live-dot"></span><div><small>ACTIVE OPERATION</small><b id="level-name">THE BREAKWATER</b></div></div>
+      <div class="clock-block"><small>LOCAL TIME</small><b id="clock">04:43:18</b></div>
+    </header>
+    <div class="objective-panel"><small>MISSION OBJECTIVE <span id="objective-count">00 / 03</span></small><div class="objective-row"><span class="objective-icon">⌖</span><b id="objective-text">RECOVER ENCRYPTED INTEL</b></div><div class="objective-progress"><i id="objective-progress"></i></div><div class="objective-foot"><span id="enemy-count">HOSTILES: 05</span><span>SECTOR <b id="sector-id">01</b></span></div></div>
+    <div class="compass"><div class="compass-ticks"></div><span class="compass-mark">▲</span><div class="compass-labels"><span>W</span><span>NW</span><b id="compass-heading">N&nbsp; 000°</b><span>NE</span><span>E</span></div></div>
+    <div class="center-reticle"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="weapon-panel"><div class="weapon-name"><small>PRIMARY // SUPPRESSED</small><b>MCX <em>SPEAR</em></b></div><div class="ammo"><strong id="ammo-mag">30</strong><span>/</span><b id="ammo-reserve">120</b><small>5.56 × 45</small></div><div class="weapon-line"></div></div>
+    <div class="vitals"><div class="health-icon">+</div><div class="health-info"><small>VITALS</small><div class="health-track"><i id="health-fill"></i></div><b id="health-value">100</b></div></div>
+    <div id="interact-prompt" class="interact-prompt hidden"><span class="keycap">E</span><span>SECURE INTEL CACHE</span></div>
+    <div id="toast" class="toast"></div>
+    <div id="hit-marker" class="hit-marker">×</div>
+    <div class="damage-flash"></div>
+    <div class="mission-notice"><span id="notice-label">INCOMING TRANSMISSION</span><b id="notice-message">Hostile presence confirmed.</b></div>
+    <div id="pause-card" class="modal-card hidden"><small>OPERATION PAUSED</small><h2>HOLD POSITION</h2><p>Stay sharp, operator. The tide is turning.</p><button id="resume">RESUME MISSION <b>→</b></button><span>PRESS ESC TO RETURN</span></div>
+    <div id="result-card" class="modal-card hidden"><small id="result-kicker">MISSION COMPLETE</small><h2 id="result-title">SECTOR SECURED</h2><p id="result-copy">Intel extracted. Hostile presence neutralized.</p><div class="result-stats"><div><b id="stat-kills">00</b><small>HOSTILES</small></div><div><b id="stat-intel">03</b><small>INTEL SECURED</small></div><div><b id="stat-accuracy">100%</b><small>ACCURACY</small></div></div><button id="next-mission">CONTINUE OPERATION <b>→</b></button></div>
+  </div>
+
+  <div id="mobile-controls" class="hidden"><div class="move-pad"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><div class="action-pad"><button id="mobile-interact">E</button><button id="mobile-fire">FIRE</button></div></div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
