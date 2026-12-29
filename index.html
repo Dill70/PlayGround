@@ -40,7 +40,7 @@
     <div class="objective-panel"><small>MISSION OBJECTIVE <span id="objective-count">00 / 03</span></small><div class="objective-row"><span class="objective-icon">⌖</span><b id="objective-text">RECOVER ENCRYPTED INTEL</b></div><div class="objective-progress"><i id="objective-progress"></i></div><div class="objective-foot"><span id="enemy-count">HOSTILES: 05</span><span>SECTOR <b id="sector-id">01</b></span></div></div>
     <div class="compass"><div class="compass-ticks"></div><span class="compass-mark">▲</span><div class="compass-labels"><span>W</span><span>NW</span><b id="compass-heading">N&nbsp; 000°</b><span>NE</span><span>E</span></div></div>
     <div class="center-reticle"><i></i><i></i><i></i><i></i><b></b></div>
-    <div class="weapon-panel"><div class="weapon-name"><small>PRIMARY // SUPPRESSED</small><b>MCX <em>SPEAR</em></b></div><div class="ammo"><strong id="ammo-mag">30</strong><span>/</span><b id="ammo-reserve">120</b><small>5.56 × 45</small></div><div class="weapon-line"></div></div>
+    <div class="weapon-panel"><div class="weapon-name"><small id="weapon-slot">PRIMARY // SUPPRESSED</small><b id="weapon-name">MCX <em>SPEAR</em></b><div id="weapon-wheel" class="weapon-wheel" aria-label="Weapon selection"><button data-weapon="0" class="active" title="MCX Spear">1</button><button data-weapon="1" title="MK18">2</button><button data-weapon="2" title="P90">3</button></div></div><div class="ammo"><strong id="ammo-mag">30</strong><span>/</span><b id="ammo-reserve">120</b><small id="ammo-caliber">5.56 × 45</small></div><div class="weapon-line"></div></div>
     <div class="vitals"><div class="health-icon">+</div><div class="health-info"><small>VITALS</small><div class="health-track"><i id="health-fill"></i></div><b id="health-value">100</b></div></div>
     <div id="interact-prompt" class="interact-prompt hidden"><span class="keycap">E</span><span>SECURE INTEL CACHE</span></div>
     <div id="toast" class="toast"></div>
@@ -51,7 +51,7 @@
     <div id="result-card" class="modal-card hidden"><small id="result-kicker">MISSION COMPLETE</small><h2 id="result-title">SECTOR SECURED</h2><p id="result-copy">Intel extracted. Hostile presence neutralized.</p><div class="result-stats"><div><b id="stat-kills">00</b><small>HOSTILES</small></div><div><b id="stat-intel">03</b><small>INTEL SECURED</small></div><div><b id="stat-accuracy">100%</b><small>ACCURACY</small></div></div><button id="next-mission">CONTINUE OPERATION <b>→</b></button></div>
   </div>
 
-  <div id="mobile-controls" class="hidden"><div class="move-pad"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><div class="action-pad"><button id="mobile-interact">E</button><button id="mobile-fire">FIRE</button></div></div>
+  <div id="mobile-controls" class="hidden"><div id="move-pad" class="move-pad"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><div id="look-pad" class="look-pad" aria-label="Touch look area"><span>360°</span></div><div class="action-pad"><button id="mobile-reload">R</button><button id="mobile-interact">E</button><button id="mobile-fire">FIRE</button></div></div>
   <script type="module" src="./game.js"></script>
 </body>
 </html>
